@@ -10,8 +10,6 @@ import {
   Bell,
   Plus,
   CarFront,
-  Clock,
-  TrendingUp,
   CircleDollarSign,
   Wrench,
   ChevronRight,

@@ -8,24 +8,22 @@ import {
   Settings,
   Search,
   Bell,
-  Plus,
-  CarFront,
-  CircleDollarSign,
-  Wrench,
-  ChevronRight,
-  Flame
+  Flame,
 } from "lucide-react";
 
 import {
   BrowserRouter,
   Routes,
   Route,
-  NavLink
+  NavLink,
+  Outlet,
+  Link,
+  useLocation,
 } from "react-router-dom";
 
-import NewBookingPage from "./pages/NewBookingPage";
-
+import DashboardPage from "./pages/DashboardPage";
 import BookingsPage from "./pages/BookingsPage";
+import NewBookingPage from "./pages/NewBookingPage";
 
 function Sidebar() {
   const menu = [
@@ -39,7 +37,6 @@ function Sidebar() {
 
   return (
     <aside className="sidebar">
-
       <div className="logo">
         <div className="logo-icon">
           <Flame size={25} />
@@ -74,7 +71,12 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
-        <NavLink to="/settings" className="nav-item">
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            isActive ? "nav-item active" : "nav-item"
+          }
+        >
           <Settings size={19} />
           <span>Настройки</span>
         </NavLink>
@@ -88,26 +90,43 @@ function Sidebar() {
           </div>
         </div>
       </div>
-
     </aside>
   );
 }
 
-function Header({ title }: { title: string }) {
+function Header() {
+  const location = useLocation();
+
+  const titles: Record<string, string> = {
+    "/": "Главная панель",
+    "/bookings": "Записи клиентов",
+    "/bookings/new": "Новая запись",
+    "/orders": "Заказы",
+    "/clients": "Клиенты",
+    "/analytics": "Аналитика",
+    "/employee": "Моя зарплата",
+    "/settings": "Настройки",
+  };
+
+  const title =
+    titles[location.pathname] || "Страница не найдена";
+
   return (
     <header className="header">
-
       <div>
         <span className="breadcrumb">ГОРЯЧИЙ ПЕРЕЦ /</span>
         <h1>{title}</h1>
       </div>
 
       <div className="header-right">
-        <button className="icon-button">
+        <button className="icon-button" aria-label="Поиск">
           <Search size={19} />
         </button>
 
-        <button className="icon-button notification">
+        <button
+          className="icon-button notification"
+          aria-label="Уведомления"
+        >
           <Bell size={19} />
           <span></span>
         </button>
@@ -116,286 +135,103 @@ function Header({ title }: { title: string }) {
           Система управления
         </div>
       </div>
-
     </header>
-  );
-}
-
-function StatCard({
-  title,
-  value,
-  description,
-  icon: Icon
-}: {
-  title: string;
-  value: string;
-  description: string;
-  icon: typeof CarFront;
-}) {
-  return (
-    <div className="stat-card">
-
-      <div className="stat-top">
-        <span>{title}</span>
-
-        <div className="stat-icon">
-          <Icon size={21} />
-        </div>
-      </div>
-
-      <h2>{value}</h2>
-
-      <p>{description}</p>
-
-    </div>
-  );
-}
-
-function Dashboard() {
-  return (
-    <>
-      <Header title="Главная панель" />
-
-      <main className="content">
-
-        <div className="welcome">
-          <div>
-            <span className="orange-label">ПАНЕЛЬ УПРАВЛЕНИЯ</span>
-            <h2>Добро пожаловать!</h2>
-            <p>
-              Здесь отображается всё самое важное о работе
-              детейлинг-центра.
-            </p>
-          </div>
-
-          <div className="welcome-icon">
-            <Flame size={65} />
-          </div>
-        </div>
-
-        <div className="section-heading">
-          <div>
-            <h2>Общая статистика</h2>
-            <p>Основные показатели центра</p>
-          </div>
-
-          <button className="period-button">
-            Последние 30 дней
-          </button>
-        </div>
-
-        <div className="stats-grid">
-
-          <StatCard
-            title="Новые записи"
-            value="12"
-            description="Ожидают обработки"
-            icon={CalendarDays}
-          />
-
-          <StatCard
-            title="Автомобили в работе"
-            value="5"
-            description="Сейчас в детейлинге"
-            icon={CarFront}
-          />
-
-          <StatCard
-            title="Завершённые заказы"
-            value="48"
-            description="За выбранный период"
-            icon={Wrench}
-          />
-
-          <StatCard
-            title="Выручка"
-            value="284 500 ₽"
-            description="За выбранный период"
-            icon={CircleDollarSign}
-          />
-
-        </div>
-
-        <div className="dashboard-grid">
-
-          <section className="panel">
-
-            <div className="panel-heading">
-              <div>
-                <h3>Последние записи</h3>
-                <p>Недавно созданные заявки</p>
-              </div>
-
-              <NavLink to="/bookings" className="text-link">
-                Все записи <ChevronRight size={16} />
-              </NavLink>
-            </div>
-
-            <div className="booking-list">
-
-              <div className="booking-row">
-                <div className="car-icon">
-                  <CarFront />
-                </div>
-
-                <div className="booking-info">
-                  <strong>BMW 5 Series</strong>
-                  <span>Александр · Полировка кузова</span>
-                </div>
-
-                <div className="booking-status new">
-                  Новая
-                </div>
-              </div>
-
-              <div className="booking-row">
-                <div className="car-icon">
-                  <CarFront />
-                </div>
-
-                <div className="booking-info">
-                  <strong>Mercedes-Benz E-Class</strong>
-                  <span>Дмитрий · Химчистка салона</span>
-                </div>
-
-                <div className="booking-status confirmed">
-                  Подтверждена
-                </div>
-              </div>
-
-              <div className="booking-row">
-                <div className="car-icon">
-                  <CarFront />
-                </div>
-
-                <div className="booking-info">
-                  <strong>Toyota Camry</strong>
-                  <span>Максим · Керамическое покрытие</span>
-                </div>
-
-                <div className="booking-status progress">
-                  В работе
-                </div>
-              </div>
-
-            </div>
-
-          </section>
-
-          <section className="panel">
-
-            <div className="panel-heading">
-              <div>
-                <h3>Загруженность</h3>
-                <p>Работа сотрудников</p>
-              </div>
-            </div>
-
-            <div className="workload">
-
-              <div className="workload-item">
-                <div>
-                  <strong>Алексей</strong>
-                  <span>Полировка</span>
-                </div>
-                <b>80%</b>
-              </div>
-
-              <div className="progress-bar">
-                <div style={{ width: "80%" }} />
-              </div>
-
-              <div className="workload-item">
-                <div>
-                  <strong>Дмитрий</strong>
-                  <span>Химчистка</span>
-                </div>
-                <b>55%</b>
-              </div>
-
-              <div className="progress-bar">
-                <div style={{ width: "55%" }} />
-              </div>
-
-              <div className="workload-item">
-                <div>
-                  <strong>Максим</strong>
-                  <span>Керамика</span>
-                </div>
-                <b>35%</b>
-              </div>
-
-              <div className="progress-bar">
-                <div style={{ width: "35%" }} />
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-        <section className="quick-actions">
-
-          <div>
-            <h3>Быстрые действия</h3>
-            <p>Основные инструменты управления</p>
-          </div>
-
-          <NavLink to="/bookings/new" className="primary-button">
-            <Plus size={18} />
-            Создать запись
-          </NavLink>
-
-        </section>
-
-      </main>
-    </>
   );
 }
 
 function SimplePage({ title }: { title: string }) {
   return (
-    <>
-      <Header title={title} />
+    <main className="content">
+      <div className="panel empty-page">
+        <Flame size={45} />
+        <h2>{title}</h2>
+        <p>Раздел подготовлен к дальнейшей разработке.</p>
+      </div>
+    </main>
+  );
+}
 
-      <main className="content">
-        <div className="panel empty-page">
-          <Flame size={45} />
-          <h2>{title}</h2>
-          <p>Раздел подготовлен к дальнейшей разработке.</p>
-        </div>
-      </main>
-    </>
+function NotFoundPage() {
+  return (
+    <main className="content">
+      <div className="panel empty-page">
+        <Flame size={45} />
+
+        <h2>404 — Страница не найдена</h2>
+
+        <p>
+          К сожалению, такой страницы не существует.
+        </p>
+
+        <Link to="/" className="primary-button">
+          Вернуться на главную
+        </Link>
+      </div>
+    </main>
+  );
+}
+
+function AppLayout() {
+  return (
+    <div className="app-layout">
+      <Sidebar />
+
+      <div className="main-area">
+        <Header />
+        <Outlet />
+      </div>
+    </div>
   );
 }
 
 function App() {
   return (
     <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<DashboardPage />} />
 
-      <div className="app-layout">
+          <Route
+            path="bookings"
+            element={<BookingsPage />}
+          />
 
-        <Sidebar />
+          <Route
+            path="bookings/new"
+            element={<NewBookingPage />}
+          />
 
-        <div className="main-area">
+          <Route
+            path="orders"
+            element={<SimplePage title="Заказы" />}
+          />
 
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/bookings" element={<BookingsPage />} />
-            <Route path="/bookings/new" element={<NewBookingPage />} />
-            <Route path="/orders" element={<SimplePage title="Заказы" />} />
-            <Route path="/clients" element={<SimplePage title="Клиенты" />} />
-            <Route path="/analytics" element={<SimplePage title="Аналитика" />} />
-            <Route path="/employee" element={<SimplePage title="Личный кабинет сотрудника" />} />
-            <Route path="/settings" element={<SimplePage title="Настройки" />} />
-            <Route path="*" element={<SimplePage title="Страница не найдена" />} />
-          </Routes>
+          <Route
+            path="clients"
+            element={<SimplePage title="Клиенты" />}
+          />
 
-        </div>
+          <Route
+            path="analytics"
+            element={<SimplePage title="Аналитика" />}
+          />
 
-      </div>
+          <Route
+            path="employee"
+            element={<SimplePage title="Моя зарплата" />}
+          />
 
+          <Route
+            path="settings"
+            element={<SimplePage title="Настройки" />}
+          />
+
+          <Route
+            path="*"
+            element={<NotFoundPage />}
+          />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

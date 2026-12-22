@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Search, Trash2, CalendarDays } from "lucide-react";
+import { Search, Trash2, CalendarDays, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
 import { getBookings, saveBookings } from "../storage";
 import type { Booking, BookingStatus } from "../types";
 
@@ -55,8 +56,15 @@ export default function BookingsPage() {
           <p>Управление записями и обслуживание автомобилей</p>
         </div>
 
-        <div className="booking-total">
-          Всего записей: <strong>{bookings.length}</strong>
+        <div className="booking-heading-actions">
+          <div className="booking-total">
+            Всего записей: <strong>{bookings.length}</strong>
+          </div>
+
+          <Link to="/bookings/new" className="primary-button">
+            <Plus size={17} />
+            Новая запись
+          </Link>
         </div>
       </div>
 
@@ -90,6 +98,11 @@ export default function BookingsPage() {
             <CalendarDays size={36} />
             <h3>Записи не найдены</h3>
             <p>Попробуйте изменить параметры поиска.</p>
+
+            <Link to="/bookings/new" className="primary-button">
+              <Plus size={17} />
+              Создать запись
+            </Link>
           </div>
         ) : (
           filteredBookings.map((booking) => (

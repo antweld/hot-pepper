@@ -1015,3 +1015,75 @@ a {
     flex-wrap: wrap;
   }
 }
+/* ===== LAYOUT FIX ===== */
+
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+.sidebar {
+  position: relative;
+  flex: 0 0 255px;
+  width: 255px;
+  min-height: 100vh;
+}
+
+.main-area {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: calc(100% - 255px);
+}
+
+.header {
+  width: 100%;
+  padding: 0 40px;
+}
+
+.content {
+  width: 100%;
+  max-width: none;
+  padding: 35px 40px;
+}
+
+.bookings-page,
+.new-booking-page {
+  width: 100%;
+  padding: 30px 40px 40px;
+}
+
+.booking-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.booking-heading-actions .primary-button {
+  min-height: 43px;
+}
+
+.empty-bookings .primary-button {
+  margin: 18px auto 0;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    flex-basis: 70px;
+    width: 70px;
+  }
+
+  .main-area {
+    width: calc(100% - 70px);
+  }
+
+  .bookings-page,
+  .new-booking-page {
+    padding: 20px 14px 30px;
+  }
+
+  .booking-heading-actions {
+    flex-wrap: wrap;
+  }
+}
